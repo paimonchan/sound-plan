@@ -111,7 +111,7 @@ Alternatif checkpoint: `yue2_3b_bf16.safetensors` (7.26 GB) — lebih berat, raw
 
 ### Template
 
-Semua di `E:\AI\eikei-plan\custom\workflows\music\` (source) dan `E:\AI\ComfyUI\user\default\workflows\music\` (aktif di menu **Workflows**):
+Semua di `E:\AI\eikei-plan\custom\workflows\music\` (source) dan `E:\AI\ComfyUI\user\default\workflows\music\` (aktif di menu **Workflows**). Sub-folder: **`bgm/`** (BGM instrumental), `hype-anison/` (12 hype anison OP), `2010s-anime/` (8 arketipe 2010-an), `electro-pop/` (12 electro-pop).
 
 | File | Isi |
 |------|-----|
@@ -120,9 +120,12 @@ Semua di `E:\AI\eikei-plan\custom\workflows\music\` (source) dan `E:\AI\ComfyUI\
 | `yue2_anison_jrock_v2.json` | Varian J-rock orisinal kedua (E minor, BPM 168, twin harmonized guitar, double-kick, slap bass), lirik Jepang orisinal. |
 | `yue2_anison_jpop.json` | Anison J-pop / electro (BPM 183, verse D minor → chorus **modulasi +1 semitone ke E♭ minor**, power-chord gitar + supersaw trance synth arpeggio). Lirik orisinal; output prefix `audio/anison_jpop`. |
 | `yue2_anison_jrock_instrumental.json` | Versi instrumental (best-effort; lirik = tag seksi + style "instrumental, no vocals"). |
-| `yue2_bgm_epic_battle.json` | BGM instrumental dark-fantasy battle (violin/strings + female choir lead, gitar/drum penggerak), `max_duration` = durasi klip (mis. 45.28). Prefix `audio/bgm_epic_battle`. |
-| `yue2_bgm_forest_duel.json` | BGM duel hutan (pedang vs tombak), taiko + shakuhachi + staccato strings + low brass. **51s** via skor ABC suplai sendiri (34 bar @160 BPM; bar akhir `"Dm"D16` + `z16`; voice `Vocal` = rests), blok negasi 6 tag. Prefix `audio/bgm_forest_duel`. |
-| `yue2_bgm_pose_30s.json` | BGM 30s upbeat kawaii electro-pop / J-pop dance (BPM 144, bright synth + punchy bass), dibuat mengikuti profil referensi "Pose! Pose! Pose! seedance2.5". Prefix `audio/bgm_pose_30s`. |
+| **`bgm/yue2_bgm_epic_battle.json`** | BGM instrumental dark-fantasy battle (violin/strings + female choir lead, gitar/drum penggerak), `max_duration` = durasi klip (mis. 45.28). Prefix `audio/bgm_epic_battle`. |
+| **`bgm/yue2_bgm_forest_duel.json`** | BGM duel hutan (pedang vs tombak), taiko + shakuhachi + staccato strings + low brass. **51s** via skor ABC suplai sendiri (34 bar @160 BPM; bar akhir `"Dm"D16` + `z16`; voice `Vocal` = rests), blok negasi 6 tag. Prefix `audio/bgm_forest_duel`. |
+| **`bgm/yue2_bgm_pose_30s.json`** | BGM 30s upbeat kawaii electro-pop / J-pop dance (BPM 144, bright synth + punchy bass), dibuat mengikuti profil referensi "Pose! Pose! Pose! seedance2.5". Prefix `audio/bgm_pose_30s`. |
+| **`bgm/yue2_bgm_ink_dance.json`** | BGM wuxia ink dance (guzheng/erhu/dizi + taiko + strings). **30s** via skor ABC suplai sendiri (12 bar @96 BPM; bar akhir `"Dm"D16` + `z16`). Prefix `audio/bgm_ink_dance`. |
+| **`bgm/yue2_bgm_akachan_lightchan_01.json`** | BGM battle akachan (api) vs lightchan (petir), taiko/brass/strings, **60s** untuk 4×15s klip chain. Prefix `audio/bgm_akachan_lightchan_01`. |
+| **`bgm/yue2_cha_sirin_pat_01.json`** | BGM kid-friendly happy (ukulele/glockenspiel/toy piano), BPM 120 C major. **Memakai instrumental LoRA** — contoh penerapan LoraLoader slot CLIP + `cot=full`. Prefix `audio/cha_sirin_pat_01`. |
 
 Catatan: genre/vibe saja yang meniru gaya era itu — **melodi & lirik orisinal**, bukan salinan lagu berhak cipta manapun. Untuk melodi kustom orisinal, suplai skor ABC ke input `abc` di node `YuE2 Generate Music`.
 
@@ -197,7 +200,7 @@ YouTube **tidak** menerima MKV/FLAC; dia transcoding sendiri. Render MP4 dari ma
 > sendiri di panjang yang **tidak bulat** (terukur: `164.72 / 169.72 / 148.76 / 152.04 / 204.64 / 191.32 / 235.68s`
 > dengan cap 360s). Jangan pakai resep "suplai ABC + voice Vocal = rests" di bawah untuk song — song justru butuh voice vokal.
 
-Konteks: membuat **BGM instrumental** lalu memasangnya ke klip video berdurasi tetap, supaya **timing pas dan ending tidak gantung**. Template: `yue2_bgm_epic_battle.json`, `yue2_bgm_pose_30s.json`, dan `yue2_bgm_forest_duel.json` (`E:\AI\eikei-plan\custom\workflows\music\` + `E:\AI\ComfyUI\user\default\workflows\music\`).
+Konteks: membuat **BGM instrumental** lalu memasangnya ke klip video berdurasi tetap, supaya **timing pas dan ending tidak gantung**. Template BGM ada di sub-folder **`music/bgm/`** (`E:\AI\eikei-plan\custom\workflows\music\bgm\` + `E:\AI\ComfyUI\user\default\workflows\music\bgm\`).
 
 ### Kenapa ending "gantung" — mekanisme di ComfyUI
 
@@ -294,9 +297,26 @@ $ff = "E:\AI\sound-plan\tools\ffmpeg-shared\ffmpeg-master-latest-win64-gpl-share
 ```
 Pasang ke video: `-c:v copy -c:a aac -b:a 320k -t <durasi>` (video tidak di-re-encode).
 
-### Riset lanjutan (belum dikerjakan)
+### Instrumental LoRA - TERPASANG (jaminan bebas vokal)
 
-- **Instrumental LoRA** untuk jaminan tanpa vokal: `Mothersuperior/YuE2-instrumental-cot-full-loras` — file ComfyUI `ar_lora_inst_v3abc_comfyui.safetensors` (~203 MiB), di-load di slot **CLIP** (AR planner), `mode=full` + ABC node. Belum diinstal. **Status: sekarang OPSIONAL** — blok negasi 6 tag (§Instrumental sejati) sudah cukup (terukur 0.0% vokal), dan voice `Vocal` = rests pada skor ABC memberi jaminan tambahan.
+Status 10 Okt 2026: **sudah diinstal** (sebelumnya hanya riset). Blok negasi 6 tag tetap dipakai sebagai jaring pengaman prompt, tapi **LoRA ini jaminannya**.
+
+| Item | Detail |
+|---|---|
+| File | `E:\AI\ComfyUI\models\loras\ar_lora_inst_v3abc_comfyui.safetensors` (203 MB) |
+| Sumber | `Mothersuperior/YuE2-instrumental-cot-full-loras` (HF), lisensi **CC BY-NC 4.0** (non-komersial) |
+| Isi | AR-branch LoRA, rank 64 pada `self_attn.{q,k,v,o}_proj` + `mlp.{gate,up,down}_proj` 28 layer |
+| Node | **LoraLoader** — `strength_clip 1.0`, `strength_model 0.0` (model tidak disentuh) |
+| Wiring | `CheckpointLoaderSimple.CLIP → LoraLoader → YuE2 Generate Music.clip` **dan** `YuE2 Generate ABC.clip` |
+| **Syarat** | **`cot=full`**: link `abc` (ABC node → input `abc` node Music) **harus tersambung** + `mode="full"` |
+| Field lyrics | hanya tag struktur polos: `intro`, `verse`, `pre-chorus`, `chorus`, `bridge`, `outro` (boleh timed: `[chorus 0:45-1:10]`). **Jangan** taruh teks lirik / catatan produksi / `\n` literal |
+| Contoh terpasang | `music/bgm/yue2_cha_sirin_pat_01.json` (style kid-friendly, lyrics `[instrumental]`) |
+
+Catatan: LoRA **kompatibel dengan skor ABC suplai sendiri**. Yang membuat mode jadi `off` adalah abc **KOSONG**, bukan abc yang diisi - jadi `mode=full` tetap berlaku walau link `abc` dilepas dan skor ditulis di widget. Ini jalur terbaik: LoRA menjamin instrumental, skor tangan mengunci bentuk/panjang (contoh: `music/bgm/yue2_cha_sirin_pat_01.json` - 16 bar @120 BPM = 32.0s, figure pluck diulang, voice Vocal = rests).
+
+Hasil uji terukur: `epic_battle_00006` (tanpa LoRA, blok 6 tag) = 0.0% energi vokal; `forest_duel_00005` (1 tag) = 22.7%; `akachan` (4 tag) = 27-43%. LoRA menghilangkan ketergantungan pada keberuntungan prompt.
+
+Opsional lanjutan (belum dikerjakan): pasangan **NAR LoRA + tokenizer** dari `Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4` (`nar_lora_joint_v4_comfyui.safetensors`, slot MODEL) — menurut README-nya ini yang membuat suaranya "real-production", bukan hanya instrumental bersih.
 
 ### Resep BGM durasi terbatas (ringkas)
 
