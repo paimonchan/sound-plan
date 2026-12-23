@@ -1,8 +1,8 @@
 # Project Inventory — Installed Tools & Libraries
 
-- **Updated**: 2026-09-13
+- **Updated**: 2026-12-23
 
-> **Status**: Terinstall lokal: **YuE2** (music generation) dalam 2 rute — **audio.cpp Q8** (`E:\AI\audio.cpp\`) dan **ComfyUI native INT8** (`E:\AI\ComfyUI\models\`). **VoxCPM2** (TTS) dan **ACE-Step 1.5** sudah di-remove (lihat [Removed](#removed)).
+> **Status**: Terinstall lokal: **YuE2** (music generation) dalam 2 rute — **audio.cpp Q8** (`E:\AI\audio.cpp\`) dan **ComfyUI native INT8** (`E:\AI\ComfyUI\models\`). **ACE Music v1 Flash** (ComfyUI native, ckpt 6.92 GB, terpasang 2026-12-23). **VoxCPM2** (TTS) dan **ACE-Step 1.5** sudah di-remove (lihat [Removed](#removed)).
 
 ---
 
@@ -32,6 +32,20 @@
 | Waktu | ~13.4s execution |
 | Template | `yue2_int8_text_to_song.json`, `yue2_anison_jrock.json`, `yue2_anison_jrock_instrumental.json` — di `E:\AI\eikei-plan\custom\workflows\music\` + aktif di `E:\AI\ComfyUI\user\default\workflows\music\` |
 | Catatan | ComfyUI pernah di-restart; revert: `git -C E:\AI\ComfyUI checkout 856a922b` |
+
+
+### ACE Music v1 Flash via ComfyUI native - E:\AI\ComfyUI\
+
+| Item | Detail |
+|------|--------|
+| Checkpoint | `models\checkpoints\ace_music_v1_flash_int8_convrot.safetensors` (**6.92 GB / 6.44 GiB**, int8 convrot, SHA256 `488199cc...fa71f`) |
+| ComfyUI | **v0.49.3** (native `AceMusicFlashGenerateABC`, `TextEncodeAceMusicFlash` / ACE Music Flash Generate Music, `EmptyAceMusicFlashLatentAudio`; PR #18379) |
+| Engine | looped Qwen3.5-2B LM + 2B DiT + decoder; hingga 600 s, 48 kHz stereo, 30 bahasa (termasuk Jepang/Indonesia/Melayu); ~15 s compute per 31 s audio |
+| Template A/B | `E:\AI\eikei-plan\custom\workflows\music\ace_music\akari_no_michi\ace_music_akari_no_michi.json` (+ mirror di `E:\AI\ComfyUI\user\default\workflows\music\ace_music\akari_no_michi\`) |
+| Builder | `custom\scripts\build_ace_akari_no_michi.py` |
+| Lisensi | ACE Music v1 Flash Community License (komersial boleh; >USD 500k/tahun wajib lapor; layanan orang lain perlu lisensi terpisah) |
+| Sumber | https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash |
+| Catatan | nodes ComfyUI: tanpa negative prompt/LoRA/reference/repaint; durasi asli = output `seconds` (cap max 600 s) |
 
 ---
 
